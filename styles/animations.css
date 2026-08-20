@@ -1,0 +1,145 @@
+/* Animações separadas do layout principal. */
+@property --quote-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.hero__role, .wordmark__first, .wordmark__last, .hero__tagline, .hero__button {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.is-ready .hero__role { animation: hero-enter 0.7s 0.15s ease-out forwards; }
+.is-ready .wordmark__first { animation: wordmark-enter 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.is-ready .wordmark__last { animation: wordmark-enter 0.9s 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.is-ready .hero__tagline { animation: hero-enter 0.75s 0.65s ease-out forwards; }
+.is-ready .hero__button { animation: hero-enter 0.75s 0.8s ease-out forwards; }
+
+.topbar,
+.brand__monogram,
+.topbar__cta {
+  transition: min-height 260ms ease, width 260ms ease, height 260ms ease, padding 260ms ease, background-color 260ms ease, border-color 260ms ease;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal][data-delay="1"] { transition-delay: 100ms; }
+[data-reveal][data-delay="2"] { transition-delay: 200ms; }
+
+.goal-card {
+  transition: border-color 240ms ease, background-color 240ms ease;
+}
+
+.goal-card__details {
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+}
+
+.goal-card__icon {
+  transition: color 240ms ease, background-color 240ms ease, transform 320ms ease;
+}
+
+.goal-card.is-open {
+  border-color: rgba(168, 245, 223, 0.38);
+  background: rgba(168, 245, 223, 0.045);
+}
+
+.goal-card.is-open .goal-card__details {
+  max-height: 180px;
+  opacity: 1;
+}
+
+.goal-card.is-open .goal-card__icon {
+  background: var(--accent);
+  color: var(--black);
+  transform: rotate(45deg);
+}
+
+.price-card {
+  transition: border-color 240ms ease, transform 240ms ease, background-color 240ms ease;
+}
+
+.price-card:hover {
+  border-color: rgba(168, 245, 223, 0.38);
+  transform: translateY(-5px);
+}
+
+.credential {
+  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+
+.credential:hover {
+  border-color: rgba(168, 245, 223, 0.32);
+  background: rgba(168, 245, 223, 0.035);
+  transform: translateY(-3px);
+}
+
+.custom-quote__panel > a {
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.custom-quote__panel > a i {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.custom-quote__panel > a:hover,
+.custom-quote__panel > a:focus-visible {
+  background: var(--accent);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+.custom-quote__panel > a:hover i,
+.custom-quote__panel > a:focus-visible i {
+  background: var(--black);
+  color: var(--accent);
+}
+
+.custom-quote__panel::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 2px;
+  background: conic-gradient(from var(--quote-border-angle), transparent 0deg 300deg, rgba(168, 245, 223, 0.18) 318deg, var(--accent) 344deg, var(--white) 351deg, transparent 360deg);
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.custom-quote__panel[data-reveal="visible"]::after {
+  animation: custom-quote-border 4.5s linear infinite;
+}
+
+@keyframes wordmark-enter {
+  from { opacity: 0; transform: translateX(-32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes hero-enter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes custom-quote-border {
+  to { --quote-border-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__role, .wordmark__first, .wordmark__last, .hero__tagline, .hero__button { opacity: 1; transform: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .goal-card, .goal-card__details, .goal-card__icon, .price-card, .credential, .custom-quote__panel > a { transition: none; }
+  .custom-quote__panel::after { display: none; }
+}

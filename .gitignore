@@ -1,0 +1,9 @@
+# Assets originais substituídos por versões otimizadas ou não utilizados
+assets/Acad.jpg
+assets/Man2.jpg
+
+# Arquivos locais do sistema e dos editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
